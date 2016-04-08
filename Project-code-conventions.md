@@ -1,3 +1,24 @@
+**Table of Contents**
+
+1. [Naming Files](https://github.com/AndroidSlaves/qualcurso/wiki/Project-Code-Convention#1-naming-files)
+2. [Classes](https://github.com/AndroidSlaves/qualcurso/wiki/Project-Code-Convention#2-classes)
+3. [Methods](https://github.com/AndroidSlaves/qualcurso/wiki/Project-Code-Convention#3-methods)
+4. [Attributes/Variables](https://github.com/AndroidSlaves/qualcurso/wiki/Project-Code-Convention#4-attributesvariables)
+5. [Line Length](https://github.com/AndroidSlaves/qualcurso/wiki/Project-Code-Convention#5-line-length)
+6. [Comments](https://github.com/AndroidSlaves/qualcurso/wiki/Project-Code-Convention#6-comments)
+    * [6.1. Method Comments](https://github.com/AndroidSlaves/qualcurso/wiki/Project-Code-Convention#61-method-comments)
+    * [6.2. Single Line/Multiple Lines Comments](https://github.com/AndroidSlaves/qualcurso/wiki/Project-Code-Convention#62-single-linemultiple-lines-comments)
+    * [6.3. Statement Comments](https://github.com/AndroidSlaves/qualcurso/wiki/Project-Code-Convention#63-statement-comments)
+    * [6.4. File Initial Comment](https://github.com/AndroidSlaves/qualcurso/wiki/Project-Code-Convention#64-file-initial-comment)
+7. [Keys & Indent](https://github.com/AndroidSlaves/qualcurso/wiki/Project-Code-Convention#7-keys--indent)
+    * [7.1. General Rules](https://github.com/AndroidSlaves/qualcurso/wiki/Project-Code-Convention#71-general-rules)
+    * [7.2. Blank Lines](https://github.com/AndroidSlaves/qualcurso/wiki/Project-Code-Convention#72-blank-lines)
+    * [7.3. Blank Spaces](https://github.com/AndroidSlaves/qualcurso/wiki/Project-Code-Convention#73-blank-spaces)
+    * [7.4. Line Breakers](https://github.com/AndroidSlaves/qualcurso/wiki/Project-Code-Convention#74-line-breakers)
+    * [7.5. Annotations](https://github.com/AndroidSlaves/qualcurso/wiki/Project-Code-Convention#75-annotations)
+8. [Test](https://github.com/AndroidSlaves/qualcurso/wiki/Project-Code-Convention#8-test)
+9. [Exceptions](https://github.com/AndroidSlaves/qualcurso/wiki/Project-Code-Convention#9-exceptions)
+10. [A Very Brief Example](https://github.com/AndroidSlaves/qualcurso/wiki/Project-Code-Convention#10-a-very-brief-example)
 # **1. Naming Files**
 
   All the project file's content must be named in English. The name of the files in Java must have the same name of the Class. Java establishes an order that must be used in the file:
@@ -161,22 +182,39 @@ public class HospitalAdapter extends ArrayAdapter<Hospital> {
 Avoid lines longer than 80 characters. When a statement won't fill in a single line, it may be necessary to break it.
 
 # **6. Comments**
-Comments must be the second type of information that is being declared.
+Comments should be used only when talking about context. The code should be self explanatory. Except in the beginning of classes and public methods, in which must be used java doc docummentation comments.
 
 The comments must be initialized first with capital letter. At their end, it must be add a '.' (dot) to indicate it's end.
-### **6.1 Class Comments**
-To document a method or a class, you must use the type '/** & */, and to start typing there must be a space. 
+### **6.1 Method Comments**
+To document a public method, you must use the type '/** & */, and to start typing there must be a space. The comments also should include the tags @param for the parameters, @returns for the return value and @throws to explain the exception that the method throws. 
 
 Example of Class comment:
 ```java
-/**
- * Hospital class inherits Stablisment. Hospital has two attributes more
- * than stablishment. Are they, number and district. Both used to add more
- * information on hospital address.
- */
-public class Hospital extends Stablishment {
-    ...
-}
+   /**
+     * Save or update rate from user on server database.
+     *
+     * @param rate
+     *           float value received from user input.
+     * @param androidId
+     *           string value that represents the unique android identification number.
+     * @param drugstoreId
+     *           int value that represents the stablishment unique identification number.
+     *
+     * @return response from http connection. (String)
+     *
+     * @throws ConnectionErrorException
+     *           Means that there were a problem getting the ratting from the server. 
+     */
+    public String updateRate(int rate,String androidId,String drugstoreId ) throws 
+                         ConnectionErrorException {
+        HttpConnection connection = new HttpConnection();
+        String response = null;
+
+        response = connection.newRequest("http://159.203.95.153:3000"+"/"+"rate"+"/"+
+                          "gid"+"/"+ drugstoreId+"/"+"aid"+"/"+androidId+"/"+"rating"+"/"+rate);
+
+        return response;
+    }
 ```
 
 ### **6.2 Single Line/Multiple Lines Comments**
@@ -203,8 +241,8 @@ If technical comments exceed one line they must be changed from '//' to /* & */,
 Example of multiple lines comment:
 ```java
         /* 
-         * Return the unique instance of DrugstoreController active in the
-         * project.
+         * Return the unique instance of DrugstoreController active in the project, in order to
+         * not have multiple at the same time.
          */
         return instance;
     }
@@ -232,17 +270,15 @@ if (drugstoreController.getAllDrugstores().size()>0 &&
 ```
 
 ### **6.4 File Initial Comment**
-All source files should begin with a c-style comment that lists the programmer(s), the date, the file name and your extension, and also a brief description of the purpose of the program.
+All source files should begin with a c-style comment that contains the file name, file extension, and a brief description of the purpose of the program with two sentences max. The comment syntax should beggin with thirty * and end with * following the exemple:
 
-Example:
 ```java
-/*
- * Class name: Hospital.java
- * Date: April 4, 2016.
- * Programmers: Iolane Andrade, Lucas Brilhante, Pedro Ivo de Andrade, 
-                Vinícius Carvalho.
- * Purpose: Represents hospital entity.
- */
+/*****************************
+ * Class name: Hospital (.java)
+ *
+ * Purpose: Represents a generic hospital entity. Stores the data
+ * that characterize the hospital organization.
+ ****************************/
 ```
 
 
