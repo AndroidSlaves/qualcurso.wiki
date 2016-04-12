@@ -128,7 +128,7 @@ The attributes must follow this formatting standard:
 Example of variables:
 ```java
 public class Article extends Bean {
-	
+    ...	
     // Correct way.
     private int publishedJournals = 0;
     
@@ -140,12 +140,13 @@ public class Article extends Bean {
 
     // Wrong Way
     private int PUBLISHEDJournals = 0;
+    ...
 }
 ```
 
 Global variables examples:
 ```java
-public class CourseListFragment extends ListFragment{
+public class CourseListFragment extends ListFragment {
     ...	
     // Correct way.
     private static final String ID_INSTITUTION = "idInstitution";
