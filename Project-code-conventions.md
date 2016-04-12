@@ -56,6 +56,7 @@ public class Course extends Bean implements Parcelable {
 ...
 
 }
+```
 
 # **2. Classes**
 
