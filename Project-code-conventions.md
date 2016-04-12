@@ -39,37 +39,27 @@ Example:
  *          screen.
  */
 
-package mds.gpp.saudeemcasa.adapter;
+package models;
 
-import android.content.Context;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ArrayAdapter;
-import android.widget.ImageView;
-import android.widget.TextView;
-
+import android.database.SQLException;
+import android.os.Parcel;
+import android.os.Parcelable;
 import java.util.ArrayList;
 
-import mds.gpp.saudeemcasa.R;
-import mds.gpp.saudeemcasa.model.Hospital;
+public class Course extends Bean implements Parcelable {
+	
+        private int id = 0;
+	private String name = "";
 
-public class HospitalAdapter extends ArrayAdapter<Hospital>   {
-
-    private Context context = null;
-    private ArrayList<Hospital> list = null;
-    public static final int COUNT = 15;
-
-    public HospitalAdapter(Context context, ArrayList<Hospital> list){
-        super(context, 0, list);
-        this.context = context;
-        this.list = list;
-    }
+	public Course(){
+		this.id = 0;
+		this.identifier = "course";
+		this.relationship = "courses_institutions";
+	}
 
 ...
 
 }
-```
 
 # **2. Classes**
 
