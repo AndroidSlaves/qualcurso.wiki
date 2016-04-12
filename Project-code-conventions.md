@@ -77,34 +77,26 @@ The functional order of the components of the class are:
 Example:
 
 ```java
-public class Stablishment {
-    private String latitude = "";
-    private String longitude = "";
-    private String type = "";
-    private String telephone = "";
-    private String name = "";
-    private String city = "";
-    private String address = "";
-    private String state = "";
-    private float rate = 0;
-    private String id;
-    private float distance = 0;
+public class Book extends Bean {
+    private int id;
+    private int integralText;
+    private int chapters;
+    private int collections;
+    private int entries;
 
-    public Stablishment(String name, String telephone) {
-        this.name = name;
-        this.telephone = telephone;
+    public Book() {
+        this.id = 0;
+	this.identifier = "books";
+	this.relationship = "";
     }
 
-    public String getId() {
-        return id;
-    }
-    public void setId(String id) {
-        this.id = id;
+    public int getId() {
+	return id;
     }
 
-...
-
-}
+    public void setId(int id) {
+	this.id = id;
+    }
 ```
 
 # **3. Methods**
