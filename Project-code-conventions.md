@@ -31,12 +31,8 @@ Example:
 
 ```java
 /*
- * Class name: HospitalAdapter.java
- * Date: April 4, 2016.
- * Programmers: Iolane Andrade, Lucas Brilhante, Pedro Ivo de Andrade, 
-                Vinícius Carvalho.
- * Purpose: Class that create an item list for the user by inflating the items and putting them on the
- *          screen.
+ * Class name: Course.java
+ * Purpose: Class that modeling and control course's atributtes         
  */
 
 package models;
@@ -49,7 +45,7 @@ import java.util.ArrayList;
 public class Course extends Bean implements Parcelable {
 	
         private int id = 0;
-	private String name = "";
+        private String name = "";
 
 	public Course(){
 		this.id = 0;
