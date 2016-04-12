@@ -109,7 +109,7 @@ public class Book extends Bean {
 Example:
 
 ```java
-public void onStatusChanged(String provider, int status, Bundle extras) {
+public boolean insertBean(Bean bean) throws SQLException {
     ...
 }
 ```
