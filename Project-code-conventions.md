@@ -139,20 +139,22 @@ public class Article extends Bean {
     private int PublishedJournals = 0;
 
     // Wrong Way
-     private int PUBLISHEDJournals = 0;
+    private int PUBLISHEDJournals = 0;
 }
 ```
 
 Global variables examples:
 ```java
-public class HospitalAdapter extends ArrayAdapter<Hospital> {
-    ...
+public class CourseListFragment extends ListFragment{
+    ...	
     // Correct way.
-    public static final int HOSPITAL_QUANTITY = 15;
+    private static final String ID_INSTITUTION = "idInstitution";
+    
     // Wrong way
-    public static final int hospital_Quantity = 15;
+    private static final String ID_institution = "idInstitution";
+    
     // Wrong way
-    public static final int hOsPiTal_QuAnTiTy = 15;
+    private static final String Id_Institutions = "idInstitution";
     ...
 }
 ```
