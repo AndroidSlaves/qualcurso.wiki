@@ -44,10 +44,10 @@ import java.util.ArrayList;
 
 public class Course extends Bean implements Parcelable {
 	
-        private int id = 0;
-        private String name = "";
+    private int id = 0;
+    private String name = "";
 
-        public Course(){
+    public Course(){
 		this.id = 0;
 		this.identifier = "course";
 		this.relationship = "courses_institutions";
