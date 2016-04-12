@@ -127,17 +127,19 @@ The attributes must follow this formatting standard:
 
 Example of variables:
 ```java
-public class Stablishment {
-    
+public class Article extends Bean {
+	
     // Correct way.
-    private String postalCode = "";
+    private int publishedJournals = 0;
+    
+    // Wrong Way
+    private int publishedjournals = 0;
 
     // Wrong Way
-    private String postalcode = "";
+    private int PublishedJournals = 0;
+
     // Wrong Way
-    private String PostalCode = "";
-    // Wrong Way
-    private String POSTALcode = "";
+     private int PUBLISHEDJournals = 0;
 }
 ```
 
