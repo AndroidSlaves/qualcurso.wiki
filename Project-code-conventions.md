@@ -86,16 +86,16 @@ public class Book extends Bean {
 
     public Book() {
         this.id = 0;
-	this.identifier = "books";
-	this.relationship = "";
+        this.identifier = "books";
+        this.relationship = "";
     }
 
     public int getId() {
-	return id;
+        return id;
     }
 
     public void setId(int id) {
-	this.id = id;
+        this.id = id;
     }
 ```
 
