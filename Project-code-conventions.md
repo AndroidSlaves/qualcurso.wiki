@@ -230,23 +230,23 @@ If technical comments exceed one line they must be changed from '//' to /* & */,
 
 Example of multiple lines comment:
 ```java
-        public ArrayList<Bean> runSql(Bean type, String sql) throws SQLException {
-		this.openConnection();
-		ArrayList<Bean> result = new ArrayList<Bean>();
-		Cursor cs = this.database.rawQuery(sql, null);
-		while (cs.moveToNext()) {
-			Bean bean = init(type.identifier); 
-                        /* Represent an temporary generic Bean object that will be populated and added to the Arraylist 
-                        beans */
+public ArrayList<Bean> runSql(Bean type, String sql) throws SQLException {
+    this.openConnection();
+    ArrayList<Bean> result = new ArrayList<Bean>();
+    Cursor cs = this.database.rawQuery(sql, null);
+    while (cs.moveToNext()) {
+	Bean bean = init(type.identifier); 
+        /* Represent an temporary generic Bean object that will be populated and added to the
+        Arraylist beans */
 	
-			for (String s : type.fieldsList()) {
-				bean.set(s, cs.getString(cs.getColumnIndex(s)));
-			}
-			result.add(bean);
-		}
-		this.closeConnection();
-		return result;
+	for (String s : type.fieldsList()) {
+	    bean.set(s, cs.getString(cs.getColumnIndex(s)));
 	}
+	result.add(bean);
+    }
+    this.closeConnection();
+    return result;
+}
 ```
 
 ### **6.3 Statement Comments**
@@ -254,31 +254,30 @@ When `if` / `else` statement have no action, leave a commentary like this.
 
 Example 1:
 ```java
-if(DrugStoreDao.instance != null) {
-    /* !Nothing To Do. */
-} else {
-    DrugStoreDao.instance = new DrugStoreDao( context );
-}
-```
-Example 2:
-```java
-if (drugstoreController.getAllDrugstores().size()>0 && 
-                        hospitalController.getAllHospitals().size()>0) {
-    toListScreen();
-} else {
-    /* ! Nothing To Do. */
+public void set(String field, String data) {
+    int dataIntFormat = Integer.parseInt(data);
+    
+    if (field.equals("_id")) {
+	this.setId(dataIntFormat);
+    } else if (field.equals("published_journals")) {
+        this.setPublishedJournals(dataIntFormat);
+    } else if (field.equals("published_conference_proceedings")) {
+	this.setPublishedConferenceProceedings(dataIntFormat);
+    } else {/* Nothing to do. */}
 }
 ```
 
 ### **6.4 File Initial Comment**
-All source files should begin with a c-style comment that contains the file name, file extension, and a brief description of the purpose of the program with two sentences max. The comment syntax should beggin with thirty * and end with * following the exemple:
+All source files should begin with a c-style comment that contains the file name, file extension, and a brief description of the purpose of the program with two sentences max. The comment syntax should beggin with thirty * and end with the same number of *.
+There should not be version control fields as 'Author', 'date' or 'version'.
 
+Example:
 ```java
 /*****************************
- * Class name: Hospital (.java)
+ * Class name: Institution (.java)
  *
- * Purpose: Represents a generic hospital entity. Stores the data
- * that characterize the hospital organization.
+ * Purpose: Class that represents a generic institution entity. Stores the all data related to a
+ * single institution.
  ****************************/
 ```
 
@@ -287,7 +286,7 @@ All source files should begin with a c-style comment that contains the file name
 
 ### **7.1 General Rules**
 
-All keys must be in the same line of command. The value of a tab must be equivalent to 4 spaces. Every `if` statement shall have your `else` . If the latter does not take any action should be a comment, as specified in [statement comments](https://github.com/AndroidSlaves/saudeemcasa/wiki/Project-Code-Convention#63-statement-comments). 
+All keys must be in the same line of command. The value of a tab must be equivalent to 4 spaces. Every `if` statement shall have your `else` . If the latter does not take any action should be a comment, as specified in [statement comments](https://github.com/AndroidSlaves/qualcurso/wiki/Project-Code-Convention#63-statement-comments). 
 
 ```java
    // Correct way.
@@ -316,25 +315,28 @@ All keys must be in the same line of command. The value of a tab must be equival
 The variable declarations and methods must be separated each by a blank line. Between the sentences package & import, must have a blank line. Between imports from different API's there must be a blank line.
 
 ```java
-package mds.gpp.saudeemcasa.view;
+package unb.mdsgpp.qualcurso;
 
-import android.os.Bundle;
-import android.support.v4.app.FragmentActivity;
+import helpers.Indicator;
 
-import com.google.android.gms.maps.CameraUpdateFactory;
-import com.google.android.gms.maps.GoogleMap;
-import com.google.android.gms.maps.SupportMapFragment;
+import java.util.HashMap;
+import java.util.List;
 
-import mds.gpp.saudeemcasa.R;
-import mds.gpp.saudeemcasa.controller.DrugStoreController;
+import android.content.Context;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ArrayAdapter;
+import android.widget.TextView;
 
-public class GoogleMapDrugStore extends FragmentActivity {
+public class IndicatorListAdapter extends ArrayAdapter<HashMap<String,String>> {
+	
+	public static String INDICATOR_VALUE = "indicatorValue";
+	public static String VALUE = "value";
+	private int itemLayout = 0;
 
-    private GoogleMap mMap;
-    DrugStoreController controller = DrugStoreController.getInstance(this);
-
-    @Override
-    protected void onCreate(Bundle savedInstanceState) 
+	public IndicatorListAdapter(Context context, int resource, List<HashMap<String,String>> items) {
+        ...
 ```
 
 ### **7.3 Blank Spaces**
