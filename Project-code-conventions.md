@@ -175,30 +175,22 @@ To document a public method, you must use the type '/** & */, and to start typin
 Example of Class comment:
 ```java
    /**
-     * Save or update rate from user on server database.
+     * Adds the data from an institution objects into the SQL database.
      *
-     * @param rate
-     *           float value received from user input.
-     * @param androidId
-     *           string value that represents the unique android identification number.
-     * @param drugstoreId
-     *           int value that represents the stablishment unique identification number.
-     *
-     * @return response from http connection. (String)
-     *
-     * @throws ConnectionErrorException
-     *           Means that there were a problem getting the ratting from the server. 
+     * @param institution
+     *           Institution object which contains the data to be added to the database.
+     * @return result
+     *           Boolean ( 0, 1) that represents the response from the database.
+     * 1 (true) means sucess, 0 (false) means failure.
+     * @throws SQLException
+     *           Means that there were a problem inserting the data into the database.
      */
-    public String updateRate(int rate,String androidId,String drugstoreId ) throws 
-                         ConnectionErrorException {
-        HttpConnection connection = new HttpConnection();
-        String response = null;
-
-        response = connection.newRequest("http://159.203.95.153:3000"+"/"+"rate"+"/"+
-                          "gid"+"/"+ drugstoreId+"/"+"aid"+"/"+androidId+"/"+"rating"+"/"+rate);
-
-        return response;
-    }
+     public boolean addInstitution(Institution institution) throws  SQLException {
+	boolean result = false;
+	GenericBeanDAO gDB = new GenericBeanDAO();
+	result = gDB.addBeanRelationship(this, institution);
+	return result;
+     }
 ```
 
 ### **6.2 Single Line/Multiple Lines Comments**
@@ -206,15 +198,29 @@ For single line comments, we use `//`. The `//` can be used inside methods, insi
 
 Example of single line comment:
 ```java
-    public void requestRating() throws ConnectionErrorException {
-        // Correct way.
-        HttpConnection httpConnection = new HttpConnection(); // New Connection.
+    public boolean delete() throws  SQLException {
+        // Right way.
+	boolean result = false;
+	GenericBeanDAO gDB = new GenericBeanDAO();
+        // Course might have various institution relationships.
+	for(Institution i : this.getInstitutions()){
+	    gDB.deleteBeanRelationship(this,i);
+	}
+	result = gDB.deleteBean(this);
+	return result;
     }
 ```
 ```java
-    public void requestRating() throws ConnectionErrorException {
-        /* WRONG WAY TO COMMENT */ 
-        HttpConnection httpConnection = new HttpConnection(); /* New Connection */.
+    public boolean delete() throws  SQLException {
+        /* WHROG WAY */
+	boolean result = false;
+	GenericBeanDAO gDB = new GenericBeanDAO();
+        /* Course might have various institution relationships. */
+	for(Institution i : this.getInstitutions()){
+	    gDB.deleteBeanRelationship(this,i);
+	}
+	result = gDB.deleteBean(this);
+	return result;
     }
 ```
 
@@ -224,12 +230,23 @@ If technical comments exceed one line they must be changed from '//' to /* & */,
 
 Example of multiple lines comment:
 ```java
-        /* 
-         * Return the unique instance of DrugstoreController active in the project, in order to
-         * not have multiple at the same time.
-         */
-        return instance;
-    }
+        public ArrayList<Bean> runSql(Bean type, String sql) throws SQLException {
+		this.openConnection();
+		ArrayList<Bean> result = new ArrayList<Bean>();
+		Cursor cs = this.database.rawQuery(sql, null);
+		while (cs.moveToNext()) {
+			Bean bean = init(type.identifier); 
+                        /* Represent an temporary generic Bean object that will be populated and added to the Arraylist 
+                        beans */
+	
+			for (String s : type.fieldsList()) {
+				bean.set(s, cs.getString(cs.getColumnIndex(s)));
+			}
+			result.add(bean);
+		}
+		this.closeConnection();
+		return result;
+	}
 ```
 
 ### **6.3 Statement Comments**
