@@ -434,7 +434,7 @@ When using "Throws" to pass the exception on to the next function in order to tr
  */
 
 // Package of file.
-package mds.gpp.saudeemcasa.sample;
+package unb.mdsgpp.qualcurso;
 
 // Android API imports.
 import android.content.*;
@@ -445,7 +445,7 @@ import android.widget.*;
 import java.util.ArrayList;
 
 // Project imports.
-import mds.gpp.saudeemcasa.R;
+package unb.mdsgpp.qualcurso.R
 
 /**
  * This is a class comment.
