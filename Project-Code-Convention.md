@@ -427,9 +427,7 @@ When using "Throws" to pass the exception on to the next function in order to tr
 ```java
 /*
  * Class name: ResumedCodeConvention.java
- * Date: April 4, 2016.
- * Programmers: Iolane Andrade, Lucas Brilhante, Pedro Ivo de Andrade, 
-                Vinícius Carvalho.
+ *
  * Purpose: Resume all Code Conventions.
  */
 
