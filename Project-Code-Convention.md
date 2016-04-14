@@ -408,8 +408,8 @@ When you finish the 'try', must start in the same line with the 'catch' with a s
                 try {
                     if(list != null){
                         rootView.setAdapter(new ArrayAdapter<Course>(
-                        getActionBar().getThemedContext(),
-                        R.layout.custom_textview, list));
+                        + getActionBar().getThemedContext(),
+                        + R.layout.custom_textview, list));
                     }
                 } catch (SQLException e) {
                     e.printStackTrace();
@@ -419,7 +419,7 @@ When you finish the 'try', must start in the same line with the 'catch' with a s
 When using "Throws" to pass the exception on to the next function in order to treat it, the method should look like this: 
 
 ```java
-    public void initControllerHospital() throws ConnectionErrorException {
+    public static int count() throws  SQLException {
 ```
 
 # **10. A Very Brief Example**
