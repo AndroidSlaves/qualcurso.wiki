@@ -205,7 +205,7 @@ Example of single line comment:
         // Course might have various institution relationships.
         for(Institution i : this.getInstitutions()){
             gDB.deleteBeanRelationship(this,i);
-	}
+        }
         result = gDB.deleteBean(this);
         return result;
     }
@@ -218,7 +218,7 @@ Example of single line comment:
         /* Course might have various institution relationships. */
         for(Institution i : this.getInstitutions()){
             gDB.deleteBeanRelationship(this,i);
-	}
+        }
         result = gDB.deleteBean(this);
         return result;
     }
