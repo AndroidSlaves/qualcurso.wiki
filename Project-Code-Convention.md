@@ -19,6 +19,7 @@
 8. [Test](https://github.com/AndroidSlaves/qualcurso/wiki/Project-Code-Convention#8-test)
 9. [Exceptions](https://github.com/AndroidSlaves/qualcurso/wiki/Project-Code-Convention#9-exceptions)
 10. [A Very Brief Example](https://github.com/AndroidSlaves/qualcurso/wiki/Project-Code-Convention#10-a-very-brief-example)
+
 # **1. Naming Files**
 
   All the project file's content must be named in English. The name of the files in Java must have the same name of the Class. Java establishes an order that must be used in the file:
