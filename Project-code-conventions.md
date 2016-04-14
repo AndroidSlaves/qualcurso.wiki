@@ -343,10 +343,7 @@ public class IndicatorListAdapter extends ArrayAdapter<HashMap<String,String>> {
 Each attribution, with the operator '=' must be followed with an unitary space before & after. In the use of a comma, there must be an empty space after. There must be space between the closing of parenthesis and method keys. In logical & arithmetic operations, there must be a blank space between the operators and operands.
 
 ```java
-private static final long MIN_TIME_BW_UPDATES = 1000 * 60 * 1;
-
-locationManager.requestLocationUpdates(LocationManager.NETWORK_PROVIDER,
-                            MIN_TIME_BW_UPDATES, MIN_DISTANCE_CHANGE_FOR_UPDATES, this);
+    result = (Article) gDB.firstOrLastBean(result, false);
 ```
 
 ### **7.4 Line Breakers**
