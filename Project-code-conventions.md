@@ -230,23 +230,22 @@ If technical comments exceed one line they must be changed from '//' to /* & */,
 
 Example of multiple lines comment:
 ```java
-public ArrayList<Bean> runSql(Bean type, String sql) throws SQLException {
-    this.openConnection();
-    ArrayList<Bean> result = new ArrayList<Bean>();
-    Cursor cs = this.database.rawQuery(sql, null);
-    while (cs.moveToNext()) {
-        Bean bean = init(type.identifier); 
-        /* Represent an temporary generic Bean object that will be populated and added to the
-        Arraylist beans */
-	
-        for (String s : type.fieldsList()) {
-            bean.set(s, cs.getString(cs.getColumnIndex(s)));
+    public ArrayList<Bean> runSql(Bean type, String sql) throws SQLException {
+        this.openConnection();
+        ArrayList<Bean> result = new ArrayList<Bean>();
+        Cursor cs = this.database.rawQuery(sql, null);
+        while (cs.moveToNext()) {
+            Bean bean = init(type.identifier); 
+            /* Represent an temporary generic Bean object that will be populated and added to the
+            Arraylist beans */
+            for (String s : type.fieldsList()) {
+                bean.set(s, cs.getString(cs.getColumnIndex(s)));
+            }
+            result.add(bean);
         }
-        result.add(bean);
+        this.closeConnection();
+        return result;
     }
-    this.closeConnection();
-    return result;
-}
 ```
 
 ### **6.3 Statement Comments**
