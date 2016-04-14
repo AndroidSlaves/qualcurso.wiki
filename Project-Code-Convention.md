@@ -335,7 +335,8 @@ public class IndicatorListAdapter extends ArrayAdapter<HashMap<String,String>> {
     public static String VALUE = "value";
     private int itemLayout = 0;
 
-    public IndicatorListAdapter(Context context, int resource, List<HashMap<String,String>> items) {
+    public IndicatorListAdapter(Context context, int resource, 
+                                List<HashMap<String,String>> items) {
         ...
 ```
 
@@ -355,8 +356,12 @@ Each attribution, with the operator '=' must be followed with an unitary space b
 Instructions that break the line must be aligned with the operator '+' in the next line. In parameters, the line breaker (if necessary) must be after a comma.
 
 ```java
-textViewDistance.setText(convertToKM(this.lista.get(position).getDistance()).toString() 
-                                     + " Km");
+// Wrong.
+indicatorList.setAdapter(new IndicatorListAdapter(getActivity().getApplicationContext(),
+                R.layout.evaluation_list_item, getListItems(evaluation))); 
+// Right.
+indicatorList.setAdapter(new IndicatorListAdapter(getActivity().getApplicationContext(),
+                         R.layout.evaluation_list_item, getListItems(evaluation))); 
 ```
 
 ### **7.5 Annotations**
