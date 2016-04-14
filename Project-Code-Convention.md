@@ -344,6 +344,9 @@ public class IndicatorListAdapter extends ArrayAdapter<HashMap<String,String>> {
 Each attribution, with the operator '=' must be followed with an unitary space before & after. In the use of a comma, there must be an empty space after. There must be space between the closing of parenthesis and method keys. In logical & arithmetic operations, there must be a blank space between the operators and operands.
 
 ```java
+    // Wrong.
+    result= (Article)gDB.firstOrLastBean(result,false);
+    // Right.
     result = (Article) gDB.firstOrLastBean(result, false);
 ```
 
@@ -363,12 +366,12 @@ Annotations should be written in previous line, see samples:
 ```java
     // Correct way.
     @Override
-    public int getCount() {
+    public void onAttach(Activity activity) {
         ...
     }
 
     // Wrong way.
-    @Override public int getCount() {
+    @Override public void onAttach(Activity activity){
         ...
     }
 ```
