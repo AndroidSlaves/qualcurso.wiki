@@ -397,9 +397,13 @@ When you finish the 'try', must start in the same line with the 'catch' with a s
 
 ```java
                 try {
-                    hospitalController.initControllerHospital();
-                } catch (ConnectionErrorException failedConnection) {
-                    showMessageOnThread(messageFailedConnection, messageHandler);
+                    if(list != null){
+                        rootView.setAdapter(new ArrayAdapter<Course>(
+                        getActionBar().getThemedContext(),
+                        R.layout.custom_textview, list));
+                    }
+                } catch (SQLException e) {
+                    e.printStackTrace();
                 }
 ```
 
