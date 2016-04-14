@@ -22,7 +22,7 @@
 # **1. Naming Files**
 
   All the project file's content must be named in English. The name of the files in Java must have the same name of the Class. Java establishes an order that must be used in the file:
-* [File Initial Comment](https://github.com/AndroidSlaves/saudeemcasa/wiki/Project-Code-Convention#64-file-initial-comment)
+* [File Initial Comment](https://github.com/AndroidSlaves/qualcurso/wiki/Project-Code-Convention#64-file-initial-comment)
 * Package
 * Imports
 * Class and it's methods.
