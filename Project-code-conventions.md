@@ -1,7 +1,7 @@
 **Table of Contents**
 
-1. [Naming Files](https://github.com/AndroidSlaves/qualcurso/wiki/Project-code-convention#1-naming-files)
-2. [Classes](https://github.com/AndroidSlaves/qualcurso/wiki/Project-code-convention#2-classes)
+1. [Naming Files](https://github.com/AndroidSlaves/qualcurso/wiki/Project-Code-Convention#1-naming-files)
+2. [Classes](https://github.com/AndroidSlaves/qualcurso/wiki/Project-Code-Convention#2-classes)
 3. [Methods](https://github.com/AndroidSlaves/qualcurso/wiki/Project-Code-Convention#3-methods)
 4. [Attributes/Variables](https://github.com/AndroidSlaves/qualcurso/wiki/Project-Code-Convention#4-attributesvariables)
 5. [Line Length](https://github.com/AndroidSlaves/qualcurso/wiki/Project-Code-Convention#5-line-length)
