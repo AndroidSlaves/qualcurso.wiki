@@ -174,23 +174,23 @@ To document a public method, you must use the type '/** & */, and to start typin
 
 Example of Class comment:
 ```java
-   /**
-     * Adds the data from an institution objects into the SQL database.
-     *
-     * @param institution
-     *           Institution object which contains the data to be added to the database.
-     * @return result
-     *           Boolean ( 0, 1) that represents the response from the database.
-     * 1 (true) means sucess, 0 (false) means failure.
-     * @throws SQLException
-     *           Means that there were a problem inserting the data into the database.
-     */
-     public boolean addInstitution(Institution institution) throws  SQLException {
-	boolean result = false;
-	GenericBeanDAO gDB = new GenericBeanDAO();
-	result = gDB.addBeanRelationship(this, institution);
-	return result;
-     }
+    /**
+      * Adds the data from an institution objects into the SQL database.
+      *
+      * @param institution
+      *           Institution object which contains the data to be added to the database.
+      * @return result
+      *           Boolean ( 0, 1) that represents the response from the database.
+      * 1 (true) means sucess, 0 (false) means failure.
+      * @throws SQLException
+      *           Means that there were a problem inserting the data into the database.
+      */
+      public boolean addInstitution(Institution institution) throws  SQLException {
+          boolean result = false;
+          GenericBeanDAO gDB = new GenericBeanDAO();
+          result = gDB.addBeanRelationship(this, institution);
+          return result;
+      }
 ```
 
 ### **6.2 Single Line/Multiple Lines Comments**
@@ -200,27 +200,27 @@ Example of single line comment:
 ```java
     public boolean delete() throws  SQLException {
         // Right way.
-	boolean result = false;
-	GenericBeanDAO gDB = new GenericBeanDAO();
+        boolean result = false;
+        GenericBeanDAO gDB = new GenericBeanDAO();
         // Course might have various institution relationships.
-	for(Institution i : this.getInstitutions()){
-	    gDB.deleteBeanRelationship(this,i);
+        for(Institution i : this.getInstitutions()){
+            gDB.deleteBeanRelationship(this,i);
 	}
-	result = gDB.deleteBean(this);
-	return result;
+        result = gDB.deleteBean(this);
+        return result;
     }
 ```
 ```java
     public boolean delete() throws  SQLException {
         /* WHROG WAY */
-	boolean result = false;
-	GenericBeanDAO gDB = new GenericBeanDAO();
+        boolean result = false;
+        GenericBeanDAO gDB = new GenericBeanDAO();
         /* Course might have various institution relationships. */
-	for(Institution i : this.getInstitutions()){
-	    gDB.deleteBeanRelationship(this,i);
+        for(Institution i : this.getInstitutions()){
+            gDB.deleteBeanRelationship(this,i);
 	}
-	result = gDB.deleteBean(this);
-	return result;
+        result = gDB.deleteBean(this);
+        return result;
     }
 ```
 
@@ -235,14 +235,14 @@ public ArrayList<Bean> runSql(Bean type, String sql) throws SQLException {
     ArrayList<Bean> result = new ArrayList<Bean>();
     Cursor cs = this.database.rawQuery(sql, null);
     while (cs.moveToNext()) {
-	Bean bean = init(type.identifier); 
+        Bean bean = init(type.identifier); 
         /* Represent an temporary generic Bean object that will be populated and added to the
         Arraylist beans */
 	
-	for (String s : type.fieldsList()) {
-	    bean.set(s, cs.getString(cs.getColumnIndex(s)));
-	}
-	result.add(bean);
+        for (String s : type.fieldsList()) {
+            bean.set(s, cs.getString(cs.getColumnIndex(s)));
+        }
+        result.add(bean);
     }
     this.closeConnection();
     return result;
@@ -258,11 +258,11 @@ public void set(String field, String data) {
     int dataIntFormat = Integer.parseInt(data);
     
     if (field.equals("_id")) {
-	this.setId(dataIntFormat);
+        this.setId(dataIntFormat);
     } else if (field.equals("published_journals")) {
         this.setPublishedJournals(dataIntFormat);
     } else if (field.equals("published_conference_proceedings")) {
-	this.setPublishedConferenceProceedings(dataIntFormat);
+        this.setPublishedConferenceProceedings(dataIntFormat);
     } else {/* Nothing to do. */}
 }
 ```
@@ -331,11 +331,11 @@ import android.widget.TextView;
 
 public class IndicatorListAdapter extends ArrayAdapter<HashMap<String,String>> {
 	
-	public static String INDICATOR_VALUE = "indicatorValue";
-	public static String VALUE = "value";
-	private int itemLayout = 0;
+    public static String INDICATOR_VALUE = "indicatorValue";
+    public static String VALUE = "value";
+    private int itemLayout = 0;
 
-	public IndicatorListAdapter(Context context, int resource, List<HashMap<String,String>> items) {
+    public IndicatorListAdapter(Context context, int resource, List<HashMap<String,String>> items) {
         ...
 ```
 
