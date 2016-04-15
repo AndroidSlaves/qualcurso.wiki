@@ -18,7 +18,8 @@
     * [7.5. Annotations](https://github.com/AndroidSlaves/qualcurso/wiki/Project-Code-Convention#75-annotations)
 8. [Test](https://github.com/AndroidSlaves/qualcurso/wiki/Project-Code-Convention#8-test)
 9. [Exceptions](https://github.com/AndroidSlaves/qualcurso/wiki/Project-Code-Convention#9-exceptions)
-10. [A Very Brief Example](https://github.com/AndroidSlaves/qualcurso/wiki/Project-Code-Convention#10-a-very-brief-example)
+10. [Asserts](https://github.com/AndroidSlaves/qualcurso/wiki/Project-Code-Convention#10-asserts)
+11. [A Very Brief Example](https://github.com/AndroidSlaves/qualcurso/wiki/Project-Code-Convention#10-a-very-brief-example)
 
 # **1. Naming Files**
 
@@ -422,8 +423,23 @@ When using "Throws" to pass the exception on to the next function in order to tr
     public static int count() throws  SQLException {
 ```
 
-# **10. A Very Brief Example**
+# **10. Asserts**
+When creating assert one must verify parameters to avoid GIGO (garbage in, garbage out). Follow the patterns of the example:
+```java
+   //Right
+    public void setPublishedJournals(int publishedJournals) {
+        assert (publishedJournals >= 0) : "publishedJournals must be positive";
+        ...
+    }
+   
+   // Wrong
+    public void setPublishedJournals(int publishedJournals) {
+        assert (publishedJournals >= 0);
+        ...
+    }
+```
 
+# **11. A Very Brief Example**
 ```java
 /*
  * Class name: ResumedCodeConvention.java
