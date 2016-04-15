@@ -32,10 +32,11 @@
 Example:
 
 ```java
-/*
- * Class name: Course.java
- * Purpose: Class that modeling and control course's atributtes         
- */
+/************************
+ * Class name: Course (.java)
+ *
+ * Purpose: Class that modeling and control course's atributtes.       
+ ************************/
 
 package models;
 
@@ -214,7 +215,7 @@ Example of single line comment:
 ```
 ```java
     public boolean delete() throws  SQLException {
-        /* WHROG WAY */
+        /* WRONG WAY */
         boolean result = false;
         GenericBeanDAO gDB = new GenericBeanDAO();
         /* Course might have various institution relationships. */
