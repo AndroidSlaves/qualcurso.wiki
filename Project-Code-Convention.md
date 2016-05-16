@@ -173,16 +173,16 @@ Comments should be used only when talking about context. The code should be self
 
 The comments must be initialized first with capital letter. At their end, it must be add a '.' (dot) to indicate it's end.
 ### **6.1 Method Comments**
-To document a public method, you must use the type '/** & */, and to start typing there must be a space. The comments also should include the tags @param for the parameters, @returns for the return value and @throws to explain the exception that the method throws. 
+To document a public method, you must use the type '/** & */, and to start typing there must be a space. The comments also should include the tags @param for the parameters, @returns for the return value and @throws to explain the exception that the method throws. The comment after the tag should be under the tab and have four tabs. 
 
-Example of Class comment:
+Example of Method comment:
 ```java
     /**
       * Adds the data from an institution objects into the SQL database.
       *
       * @param institution
       *           Institution object which contains the data to be added to the database.
-      * @return result
+      * @return
       *           Boolean ( 0, 1) that represents the response from the database.
       * 1 (true) means sucess, 0 (false) means failure.
       * @throws SQLException
